@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>All in one</title>
+<meta name="description" content="Weather, music, YouTube, news, game deals, crypto, translate and maps in one phone page.">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="All in one"><meta name="referrer" content="strict-origin-when-cross-origin">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121214);--ink:light-dark(#141416,#f4f4f2);--soft:light-dark(#5d5d64,#a9a9b0);--fill:light-dark(#f1f1ee,#212125);--line:light-dark(#e2e2de,#2e2e33);--top:#1677c9;--on:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column}
+body[data-tab=watch]{--top:#cf1f3c}body[data-tab=feed]{--top:#ffcb2e;--on:#17150c}body[data-tab=play]{--top:#ff7636;--on:#1c0d04}body[data-tab=tools]{--top:#2947e6}
+button,input,select,textarea{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer}
+a{color:inherit}h1,h2,h3,p{margin:0}h1{font-size:34px;line-height:1.05;font-weight:800}h2{font-size:21px;font-weight:700;margin:26px 0 8px}
+:focus-visible{outline:3px solid #6aa8ff;outline-offset:2px}[hidden]{display:none!important}
+main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.pad{padding:0 max(16px,env(safe-area-inset-right)) 28px max(16px,env(safe-area-inset-left));max-width:760px;margin:auto}
+header.top{background:var(--top);color:var(--on);padding:calc(18px + env(safe-area-inset-top)) 0 16px}
+header.top .pad{padding-bottom:0}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.icon{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none}.icon svg,nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.segs{display:flex;gap:8px;overflow-x:auto;margin:14px -16px 0;padding:0 16px 2px;scrollbar-width:none}.segs button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;font-weight:500;box-shadow:inset 0 0 0 2px var(--on)}.segs [aria-pressed=true]{background:var(--on);color:var(--top);font-weight:700}
+body[data-tab=feed] .segs [aria-pressed=true]{color:#ffcb2e}
+form.find{display:flex;gap:8px;margin:16px 0 4px}.find input,.field{flex:1;width:100%;min-height:48px;border:0;border-radius:14px;background:var(--fill);padding:0 16px;font-size:16px}textarea.field{padding:14px 16px;min-height:110px;resize:vertical;display:block}
+.go{min-height:48px;padding:0 18px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:700;flex:none}.quiet{background:var(--fill);color:var(--ink)}
+.row{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;min-height:60px}
+.row img,.row .ph{width:58px;height:58px;border-radius:10px;object-fit:cover;background:var(--fill);flex:none}.row.wide img{width:112px;height:64px}
+.row span.t{flex:1}.row b{display:block;font-weight:500;line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.row small{display:block;color:var(--soft);font-size:14px;margin-top:3px}
+.row em{font-style:normal;font-weight:700;text-align:right;flex:none;font-variant-numeric:tabular-nums}.row em small{font-weight:500}.up{color:light-dark(#08783f,#5fd897)!important}.down{color:light-dark(#c3192f,#ff8592)!important}
+.msg{background:var(--fill);border-radius:16px;padding:18px;margin:16px 0}.msg p{margin-bottom:14px}.wait{padding:30px 0;color:var(--soft)}
+nav{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--bg);padding-bottom:env(safe-area-inset-bottom)}nav button{min-height:60px;font-size:13px;color:var(--soft);display:grid;place-items:center;align-content:center;gap:2px}nav [aria-current=page]{color:var(--ink);font-weight:700}nav [aria-current=page] svg{background:var(--top);color:var(--on);box-shadow:0 0 0 5px var(--top);border-radius:5px;transform:scale(.86)}
+/* weather */
+.sky{position:relative;overflow:hidden;color:#fff;background:linear-gradient(#1169bd,#5cb3ea);padding:calc(14px + env(safe-area-inset-top)) 0 0;min-height:350px;display:flex;flex-direction:column}
+.sky.grey{background:linear-gradient(#41566a,#7f97a8)}.sky.night{background:linear-gradient(#0c1440,#35418a)}
+.sky>svg{position:absolute;inset:0;width:100%;height:100%}.sky .pad{position:relative;width:100%;padding-bottom:0}
+.temp{font-size:92px;font-weight:800;line-height:1;letter-spacing:-3px;margin-top:22px}.city{font-weight:700;font-size:18px;min-height:44px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.hours{position:relative;margin-top:auto;display:flex;gap:22px;overflow-x:auto;padding:14px 16px;background:#0a1c2ed0;scrollbar-width:none}.hours div{flex:none;text-align:center;font-size:14px}.hours b{display:block;font-size:18px}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px}.apps a,.apps button{display:grid;justify-items:center;gap:6px;font-size:13px;text-decoration:none;text-align:center;overflow-wrap:anywhere}.apps i{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:24px;color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.big{font-size:38px;font-weight:800;line-height:1.1;margin:20px 0;overflow-wrap:anywhere}
+.frame{width:100%;border:0;border-radius:16px;background:var(--fill);display:block;margin:14px 0}.shot{width:100%;border-radius:16px;margin:16px 0 12px;display:block}
+label{display:block;font-weight:500;margin:14px 0 6px}
+#sheet{position:fixed;inset:0;background:var(--bg);z-index:5;overflow-y:auto;padding-top:calc(12px + env(safe-area-inset-top))}
+.key{border-bottom:1px solid var(--line);padding:18px 0}.key h3{font-size:18px}.key p{color:var(--soft);font-size:15px;margin:4px 0 10px}.key form{display:flex;gap:8px;flex-wrap:wrap}.key .field{flex:1 1 150px}summary{min-height:44px;display:flex;align-items:center;font-weight:700;text-decoration:underline;cursor:pointer;margin-top:6px}ol{margin:0;padding-left:24px}li{margin-bottom:8px}
+#sheet h1{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.saved{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#play{display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--bg);padding:8px 16px}#play span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body data-tab="home">
+<main id="main"></main>
+<div id="play" hidden><button class="icon" data-act="toggle" aria-label="Play or pause"><svg viewBox="0 0 24 24"><path id="pp" d="M8 5v14M16 5v14"/></svg></button><span id="song"></span><button class="icon" data-act="stop" aria-label="Close player"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<nav id="nav" aria-label="Sections"></nav>
+<section id="sheet" hidden role="dialog" aria-modal="true" aria-label="Panel"></section>
+<audio id="audio"></audio>
+<script>{
+const $=i=>document.getElementById(i),E=encodeURIComponent;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const web=u=>/^https:\/\//i.test(u||'')?u:'';
+const plain=s=>new DOMParser().parseFromString(String(s??''),'text/html').body.textContent;
+const mem={};
+const store={get(k,d){try{const v=localStorage.getItem('aio.'+k);return v===null?(k in mem?mem[k]:d):JSON.parse(v)}catch{return k in mem?mem[k]:d}},set(k,v){mem[k]=v;try{localStorage.setItem('aio.'+k,JSON.stringify(v))}catch{}}};
+const key=k=>(store.get('keys',{})[k]||'').trim();
+const ago=d=>{const m=Math.max(0,(Date.now()-new Date(d))/6e4);return m<60?Math.round(m)+' min ago':m<1440?Math.round(m/60)+' hr ago':Math.round(m/1440)+' d ago'};
+const num=n=>Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(n||0);
+const usd=n=>n==null?'–':'$'+Number(n).toLocaleString('en',{maximumFractionDigits:n<1?5:2,minimumFractionDigits:n<1?2:n<1000?2:0});
+
+/* ---------- network ---------- */
+const cache=new Map();
+async function get(url,opt={}){
+  const hit=cache.get(url);if(hit&&Date.now()-hit.t<3e5)return hit.d;
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
+  try{
+    let r;try{r=await fetch(url,{...opt,signal:c.signal})}catch{throw Error('No answer. Check your connection and try again.')}
+    if(r.status===429)throw Error('Too many requests right now. Wait a minute and try again.');
+    if([400,401,403].includes(r.status))throw Error('The request was refused. If this one uses a key, check it in Keys. It may also have hit its limit.');
+    if(!r.ok)throw Error('The service had a problem ('+r.status+'). Try again soon.');
+    const d=await r.json();cache.set(url,{t:Date.now(),d});return d;
+  }finally{clearTimeout(t)}
+}
+let jn=0;
+const jsonp=url=>new Promise((ok,no)=>{const n='aio_cb'+(++jn),s=document.createElement('script');
+  const end=(f,v)=>{clearTimeout(t);s.remove();window[n]=()=>{};f(v)};
+  const t=setTimeout(()=>end(no,Error('No answer. Try again.')),12000);
+  window[n]=d=>d.error?end(no,Error('The music service refused that search.')):end(ok,d);
+  s.onerror=()=>end(no,Error('No answer. Check your connection and try again.'));s.src=url+'&output=jsonp&callback='+n;document.head.append(s)});
+const tmdb=p=>{const k=key('tmdb'),v4=k.length>60;return get('https://api.themoviedb.org/3/'+p+(v4?'':(p.includes('?')?'&':'?')+'api_key='+E(k)),v4?{headers:{Authorization:'Bearer '+k}}:{})};
+
+/* ---------- rows ---------- */
+const row=o=>{
+  const img=web(o.img)?`<img src="${esc(o.img)}" alt="" loading="lazy">`:o.img===null?'':'<i class="ph"></i>';
+  const body=`${img}<span class="t"><b>${esc(o.title)}</b><small>${esc(o.sub)}</small></span>${o.right?`<em class="${o.cls||''}">${esc(o.right)}${o.right2?`<small class="${o.cls2||''}">${esc(o.right2)}</small>`:''}</em>`:''}`;
+  const c='row'+(o.wide?' wide':'');
+  if(o.play)return `<button class="${c}" data-act="song" data-src="${esc(o.play)}" data-name="${esc(o.title+' · '+o.sub)}">${body}</button>`;
+  if(o.yt&&location.protocol!=='file:')return `<button class="${c}" data-act="yt" data-id="${esc(o.yt)}" data-name="${esc(o.title)}">${body}</button>`;
+  if(o.view)return `<button class="${c}" data-act="view" data-kind="${o.view[0]}" data-id="${esc(o.view[1])}" data-url="${esc(web(o.url))}" data-name="${esc(o.title)}">${body}</button>`;
+  return web(o.url)?`<a class="${c}" href="${esc(o.url)}" target="_blank" rel="noopener">${body}</a>`:`<div class="${c}">${body}</div>`;
+};
+const rows=a=>a.length?a.map(row).join(''):'<p class="wait">Nothing found. Try different words.</p>';
+
+/* ---------- platforms ---------- */
+const deal=d=>({view:['deal',d.gameID],img:d.thumb,title:d.title,sub:(SHOPS[d.storeID]||'PC store')+(+d.savings>1?' · was '+usd(+d.normalPrice):''),right:+d.salePrice?usd(+d.salePrice):'Free',right2:+d.savings>1?'-'+Math.round(d.savings)+'%':'',cls2:'up',url:'https://www.cheapshark.com/redirect?dealID='+d.dealID,wide:1});
+const SHOPS={1:'Steam',2:'GamersGate',3:'Green Man Gaming',7:'GOG',8:'EA',11:'Humble',13:'Ubisoft',15:'Fanatical',21:'WinGameStore',23:'GameBillet',25:'Epic Games',27:'Gamesplanet',30:'IndieGala',31:'Blizzard'};
+const post=p=>({view:['post',p.author.did+'/app.bsky.feed.post/'+p.uri.split('/').pop()],img:p.author.avatar,title:p.record?.text||'(picture or video post)',sub:(p.author.displayName||p.author.handle)+' · '+num(p.likeCount)+' likes · '+ago(p.indexedAt),url:'https://bsky.app/profile/'+p.author.did+'/post/'+p.uri.split('/').pop()});
+const clean=p=>!(p.labels||[]).length&&!(p.author.labels||[]).some(l=>!/^!/.test(l.val));
+const S={
+ songs:{tab:'watch',name:'Songs',ph:'Search songs or artists',async load(q){const d=await jsonp(q?'https://api.deezer.com/search?limit=30&q='+E(q):'https://api.deezer.com/chart/0/tracks?limit=30');
+   return d.data.map(t=>({img:t.album?.cover_medium,title:t.title,sub:t.artist?.name,play:web(t.preview),url:t.link,right:t.preview?'Play':'',right2:t.preview?'30 sec':''}))}},
+ youtube:{tab:'watch',name:'YouTube',ph:'Search YouTube',key:'youtube',async load(q){
+   const b='https://www.googleapis.com/youtube/v3/',k='&key='+E(key('youtube'));
+   const d=await get(q?b+'search?part=snippet&type=video&safeSearch=moderate&maxResults=20&q='+E(q)+k:b+'videos?part=snippet,statistics&chart=mostPopular&regionCode=US&maxResults=20'+k);
+   return d.items.map(v=>{const id=v.id.videoId||v.id;return{img:v.snippet.thumbnails.medium?.url,title:plain(v.snippet.title),sub:plain(v.snippet.channelTitle)+(v.statistics?' · '+num(v.statistics.viewCount)+' views':''),yt:id,url:'https://www.youtube.com/watch?v='+E(id),wide:1}})}},
+ movies:{tab:'watch',name:'Movies and TV',ph:'Search movies and shows',key:'tmdb',async load(q){const d=await tmdb(q?'search/multi?include_adult=false&query='+E(q):'trending/all/week');
+   return d.results.filter(m=>m.media_type!=='person').map(m=>({view:['film',m.media_type+'/'+m.id],img:m.backdrop_path&&'https://image.tmdb.org/t/p/w300'+m.backdrop_path,title:m.title||m.name,sub:(m.media_type==='tv'?'TV':'Movie')+' · '+((m.release_date||m.first_air_date||'').slice(0,4)||'no date'),right:m.vote_average?m.vote_average.toFixed(1):'',url:'https://www.themoviedb.org/'+m.media_type+'/'+m.id,wide:1}))}},
+ spotify:{tab:'watch',name:'Spotify',custom:'spotify'},
+ tech:{tab:'feed',name:'Tech news',ph:'Search Hacker News',async load(q){const d=await get('https://hn.algolia.com/api/v1/search?hitsPerPage=30&tags='+(q?'story&query='+E(q):'front_page'));
+   return d.hits.map(h=>({view:['story',h.objectID],img:null,title:h.title,sub:h.points+' points · '+(h.num_comments||0)+' comments · '+ago(h.created_at),url:web(h.url)||'https://news.ycombinator.com/item?id='+h.objectID}))}},
+ bluesky:{tab:'feed',name:'Bluesky',ph:'Search Bluesky people',async load(q){const b='https://public.api.bsky.app/xrpc/app.bsky.';
+   if(q)return(await get(b+'actor.searchActors?limit=25&q='+E(q))).actors.filter(a=>!(a.labels||[]).some(l=>!/^!/.test(l.val))).map(a=>({view:['person',a.did],img:a.avatar,title:a.displayName||a.handle,sub:'@'+a.handle,url:'https://bsky.app/profile/'+a.did}));
+   return(await get(b+'feed.getFeed?limit=40&feed='+E('at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot'))).feed.map(f=>f.post).filter(clean).map(post)}},
+ world:{tab:'feed',name:'World news',ph:'Search The Guardian',key:'guardian',async load(q){const d=await get('https://content.guardianapis.com/search?order-by=newest&page-size=25&show-fields=thumbnail'+(q?'&q='+E(q):'')+'&api-key='+E(key('guardian')));
+   return d.response.results.map(a=>({view:['news',a.id],img:a.fields?.thumbnail,title:a.webTitle,sub:a.sectionName+' · '+ago(a.webPublicationDate),url:a.webUrl,wide:1}))}},
+ wiki:{tab:'feed',name:'Wikipedia',ph:'Search Wikipedia',async load(q){
+   if(q){const d=await get('https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=20&prop=pageimages|description&piprop=thumbnail&pithumbsize=200&pilimit=20&format=json&origin=*&gsrsearch='+E(q));
+     return Object.values(d.query?.pages||{}).sort((a,b)=>a.index-b.index).map(p=>({view:['wiki',p.pageid],img:p.thumbnail?.source,title:p.title,sub:p.description||'Article',url:'https://en.m.wikipedia.org/?curid='+p.pageid}))}
+   const at=n=>{const t=new Date(Date.now()-n*864e5),z=x=>String(x).padStart(2,'0');return get(`https://en.wikipedia.org/api/rest_v1/feed/featured/${t.getFullYear()}/${z(t.getMonth()+1)}/${z(t.getDate())}`)};
+   let d=await at(0);if(!d.mostread)d=await at(1);
+   return(d.mostread?.articles||[]).slice(0,25).map(a=>({view:['wiki',a.pageid],img:a.thumbnail?.source,title:a.titles?.normalized||a.title,sub:a.description||'Article',right:num(a.views),right2:'views',url:a.content_urls?.mobile?.page}))}},
+ space:{tab:'feed',name:'NASA photo',custom:'space'},
+ deals:{tab:'play',name:'Game deals',ph:'Search game prices',async load(q){return(await get('https://www.cheapshark.com/api/1.0/deals?pageSize=30&onSale='+(q?0:1)+(q?'&title='+E(q):''))).map(deal)}},
+ free:{tab:'play',name:'Free right now',async load(){return(await get('https://www.cheapshark.com/api/1.0/deals?pageSize=30&upperPrice=0')).filter(d=>+d.salePrice===0).map(deal)}},
+ games:{tab:'play',name:'All games',ph:'Search any game',key:'rawg',async load(q){const day=n=>new Date(Date.now()-n*864e5).toLocaleDateString('en-CA');
+   const d=await get('https://api.rawg.io/api/games?page_size=25&key='+E(key('rawg'))+(q?'&search='+E(q):'&ordering=-added&dates='+day(180)+','+day(0)));
+   return d.results.map(g=>({view:['game',g.slug],img:g.background_image,title:g.name,sub:(g.platforms||[]).slice(0,3).map(p=>p.platform.name).join(', ')||'Game',right:g.rating?g.rating.toFixed(1):'',right2:(g.released||'').slice(0,4),url:'https://rawg.io/games/'+g.slug,wide:1}))}},
+ code:{tab:'play',name:'GitHub',ph:'Search GitHub projects',async load(q){const wk=new Date(Date.now()-14*864e5).toISOString().slice(0,10);
+   const d=await get('https://api.github.com/search/repositories?per_page=25&sort=stars&q='+E(q||'created:>'+wk));
+   return d.items.map(r=>({view:['repo',r.full_name],img:r.owner.avatar_url,title:r.full_name,sub:r.description||'No description',right:num(r.stargazers_count),right2:'stars',url:r.html_url}))}},
+ crypto:{tab:'tools',name:'Crypto',ph:'Filter coins',async load(q){const d=await get('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=100');q=(q||'').toLowerCase();
+   return d.filter(c=>!q||(c.name+' '+c.symbol).toLowerCase().includes(q)).slice(0,q?100:30).map(c=>{const p=c.price_change_percentage_24h||0;return{view:['coin',c.id],img:c.image,title:c.name,sub:c.symbol.toUpperCase(),right:usd(c.current_price),right2:(p>0?'+':'')+p.toFixed(1)+'% today',cls2:p<0?'down':'up',url:'https://www.coingecko.com/en/coins/'+c.id}})}},
+ money:{tab:'tools',name:'Currency',custom:'money'},
+ translate:{tab:'tools',name:'Translate',custom:'translate'},
+ map:{tab:'tools',name:'Maps',custom:'map'}
+};
+const TABS=[['home','Home','M4 11l8-7 8 7v9h-5v-6H9v6H4z'],['watch','Watch','M4 5h16v14H4zM10 9l5 3-5 3z'],['feed','Feed','M4 5h16M4 10h16M4 15h10M4 20h7'],['play','Play','M7 8h10a5 5 0 014 8c-2 2-4-1-5-2H8c-1 1-3 4-5 2a5 5 0 014-8zM8 10v3M6.500 11.500h3M16 11.500h.1'],['tools','Tools','M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4']];
+const KEYS=[
+ ['youtube','YouTube','Search and trending videos. Turn on "YouTube Data API v3", then make an API key under Credentials. Limit the key to that one API.','https://console.cloud.google.com/apis/library/youtube.googleapis.com'],
+ ['tmdb','Movies and TV (TMDB)','Trending and search. Make an account, then open Settings and API.','https://www.themoviedb.org/settings/api'],
+ ['guardian','World news (The Guardian)','Ask for a developer key and it arrives by email.','https://open-platform.theguardian.com/access/'],
+ ['rawg','All games (RAWG)','Ratings and platforms for most games. Make an account to get a key.','https://rawg.io/apidocs'],
+ ['nasa','NASA photo','Works without a key, but only a few times an hour.','https://api.nasa.gov/']];
+const HOW={
+ youtube:['Tap "Get a key" above and sign in with a Google account.','If it asks, make a new project. Any name works.','Tap Enable on the YouTube Data API v3 page.','Open Credentials in the menu, tap Create credentials, then API key.','Open the key and, under API restrictions, pick only YouTube Data API v3. Save.','Copy the key, come back here, paste it in the box and tap Save.'],
+ tmdb:['Tap "Get a key" above and make a free TMDB account, or sign in.','Confirm your email if it asks, then open Settings and API.','Ask for a Developer key for personal use and fill in the short form. If it wants a website, use the address where you put this page.','Copy the API Key. The longer Read Access Token works here too.','Come back, paste it in the box and tap Save.'],
+ guardian:['Tap "Get a key" above.','Choose the free developer key, not the commercial one.','Fill in your name, email and a short reason, such as "personal news page".','Open the email from The Guardian and copy the key.','Come back, paste it in the box and tap Save.'],
+ rawg:['Tap "Get a key" above.','Tap Get API key and make a free account, or sign in.','Fill in the short form. If it wants a website, use the address where you put this page.','Copy the key it shows you.','Come back, paste it in the box and tap Save.'],
+ nasa:['Tap "Get a key" above.','Fill in your name and email, then send the form.','Copy the key from the page or from the email.','Come back, paste it in the box and tap Save.']};
+const APPS=[['YouTube','https://www.youtube.com','#d61f26'],['TikTok','https://www.tiktok.com','#17171b'],['Instagram','https://www.instagram.com','#c7327c'],['Discord','https://discord.com/app','#4d5be0'],['Spotify','https://open.spotify.com','#137f3e'],['Netflix','https://www.netflix.com','#9e0b14'],['Reddit','https://www.reddit.com','#d64000'],['X','https://x.com','#33363b'],['Twitch','https://www.twitch.tv','#7a3fe0'],['Steam','https://store.steampowered.com','#1b3f63'],['Gmail','https://mail.google.com','#c5372c'],['Amazon','https://www.amazon.com','#a85c00']];
+const CUR=['USD','EUR','GBP','CAD','AUD','JPY','MXN','CHF','CNY','INR','KRW','BRL','SEK','NZD'];
+const LANG={en:'English',es:'Spanish',fr:'French',de:'German',it:'Italian',pt:'Portuguese',ja:'Japanese',ko:'Korean','zh-CN':'Chinese',ar:'Arabic',ru:'Russian',hi:'Hindi'};
+const opts=(a,v)=>a.map(([k,n])=>`<option value="${k}"${k===v?' selected':''}>${n}</option>`).join('');
+const gear='<button class="icon" data-act="keys" aria-label="Keys and settings"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg></button>';
+const fail=(e,re)=>`<div class="msg"><p>${esc(e.message&&!/undefined|null|not a/.test(e.message)?e.message:'That answer was not what this page expected. Try again later.')}</p><button class="go" data-act="${re}">Try again</button></div>`;
+
+/* ---------- views ---------- */
+let tab='home',src={},query={},run=0;
+const drawNav=()=>$('nav').innerHTML=TABS.map(([id,n,p])=>`<button data-act="tab" data-id="${id}"${id===tab?' aria-current="page"':''}><svg viewBox="0 0 24 24"><path d="${p}"/></svg>${n}</button>`).join('');
+function open(t){tab=t;document.body.dataset.tab=t;drawNav();$('main').scrollTop=0;t==='home'?home():section()}
+function section(){
+  const list=Object.entries(S).filter(([,s])=>s.tab===tab),id=src[tab]||=list[0][0],s=S[id];
+  $('main').innerHTML=`<header class="top"><div class="pad"><div class="bar"><h1>${TABS.find(t=>t[0]===tab)[1]}</h1>${gear}</div><div class="segs">${list.map(([k,v])=>`<button data-act="src" data-id="${k}" aria-pressed="${k===id}">${v.name}</button>`).join('')}</div></div></header><div class="pad">${s.ph?`<form class="find" data-form="find"><input id="q" type="search" enterkeyhint="search" aria-label="${s.ph}" placeholder="${s.ph}" value="${esc(query[id]||'')}"><button class="go">Search</button></form>`:''}<div id="out" aria-live="polite"></div></div>`;
+  document.querySelector('.segs [aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'});
+  s.custom?custom[s.custom]():fill();
+}
+const needKey=k=>{const i=KEYS.find(x=>x[0]===k);return `<div class="msg"><p><b>${i[1]} needs a free key.</b><br>${i[2]}</p><button class="go" data-act="keys">Add key</button></div>`};
+async function fill(){
+  const id=src[tab],s=S[id],me=++run,out=$('out');
+  if(s.key&&!key(s.key)){out.innerHTML=needKey(s.key);return}
+  out.innerHTML='<p class="wait">Loading…</p>';
+  try{const a=await s.load(query[id]||'');if(me===run)out.innerHTML=rows(a)}catch(e){if(me===run)out.innerHTML=fail(e,'fill')}
+}
+const custom={
+ spotify(){run++;$('out').innerHTML=`<form class="find" data-form="spotify"><input id="sp" type="url" placeholder="Paste a Spotify link" aria-label="Spotify link" value="${esc(store.get('spotify',''))}"><button class="go">Load</button></form><p class="wait" style="padding:8px 0">In Spotify, tap Share, then Copy link on any song, album or playlist.</p><div id="spf"></div>`;spot()},
+ async space(){const me=++run,o=$('out');o.innerHTML='<p class="wait">Loading…</p>';try{const d=await get('https://api.nasa.gov/planetary/apod?api_key='+E(key('nasa')||'DEMO_KEY'));if(me!==run)return;
+   o.innerHTML=(d.media_type==='image'&&web(d.url)?`<img class="shot" src="${esc(d.url)}" alt="${esc(d.title)}">`:web(d.url)?`<p style="margin:16px 0"><a href="${esc(d.url)}" target="_blank" rel="noopener">Watch today's video</a></p>`:'')+`<h2 style="margin-top:0">${esc(d.title)}</h2><p>${esc(d.explanation)}</p>`}catch(e){if(me===run)o.innerHTML=fail(e,'again')}},
+ money(){run++;const m=store.get('money',{n:100,a:'USD',b:'EUR'}),l=CUR.map(c=>[c,c]);$('out').innerHTML=`<label for="mn">Amount</label><input class="field" id="mn" type="number" inputmode="decimal" value="${esc(m.n)}"><div class="two"><div><label for="ma">From</label><select class="field" id="ma">${opts(l,m.a)}</select></div><div><label for="mb">To</label><select class="field" id="mb">${opts(l,m.b)}</select></div></div><div id="mr" class="big"></div><p class="wait" id="ms" style="padding:0"></p>`;convert()},
+ translate(){run++;$('out').innerHTML=`<form data-form="translate"><div class="two"><div><label for="ta">From</label><select class="field" id="ta">${opts(Object.entries(LANG),'en')}</select></div><div><label for="tb">To</label><select class="field" id="tb">${opts(Object.entries(LANG),store.get('lang','es'))}</select></div></div><label for="tt">Text</label><textarea class="field" id="tt" maxlength="450" placeholder="Type something to translate"></textarea><p style="margin-top:12px"><button class="go">Translate</button></p></form><div id="tr" class="big" style="font-size:26px" aria-live="polite"></div>`},
+ map(){run++;$('out').innerHTML=`<form class="find" data-form="map"><input id="mq" type="search" placeholder="Search a place or address" aria-label="Place"><button class="go">Find</button></form><div id="mo"></div>`;const p=place();showMap(p.lat,p.lon,p.name)}
+};
+function spot(){const m=store.get('spotify','').match(/^https:\/\/open\.spotify\.com\/(?:intl-\w+\/)?(track|album|playlist|artist|episode|show)\/(\w+)/);$('spf').innerHTML=m?`<iframe class="frame" height="420" title="Spotify player" src="https://open.spotify.com/embed/${m[1]}/${m[2]}" allow="autoplay; encrypted-media; fullscreen"></iframe>`:store.get('spotify','')?'<div class="msg">That does not look like a Spotify link. It should start with https://open.spotify.com/</div>':''}
+let cv=0;
+async function convert(){const n=parseFloat($('mn').value),a=$('ma').value,b=$('mb').value,me=++cv;store.set('money',{n:$('mn').value,a,b});if(!(n>=0)){$('mr').textContent='';return}
+  try{let rate=1,day='';if(a!==b){const d=await get(`https://api.frankfurter.dev/v1/latest?base=${a}&symbols=${b}`);rate=d.rates[b];day=d.date}if(me!==cv||!$('mr'))return;
+    $('mr').textContent=(n*rate).toLocaleString('en',{style:'currency',currency:b});$('ms').textContent=day?`1 ${a} = ${rate} ${b}. Updated ${new Date(day+'T12:00').toLocaleDateString('en',{month:'short',day:'numeric'})}.`:''}catch(e){if(me===cv&&$('mr')){$('mr').textContent='';$('ms').textContent=e.message}}}
+function showMap(la,lo,name){la=+la;lo=+lo;const d=.03;$('mo').innerHTML=`<iframe class="frame" height="380" title="Map of ${esc(name)}" src="https://www.openstreetmap.org/export/embed.html?bbox=${lo-d}%2C${la-d}%2C${lo+d}%2C${la+d}&layer=mapnik&marker=${la}%2C${lo}"></iframe><b>${esc(name)}</b><p style="margin-top:12px"><a class="go" style="display:inline-grid;align-items:center;text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${la},${lo}">Directions in Google Maps</a></p>`}
+
+/* ---------- home ---------- */
+const place=()=>store.get('place',{name:'New York',lat:40.71,lon:-74.01});
+const SKY=c=>c===0?'Clear':c<3?'Partly cloudy':c===3?'Cloudy':c<49?'Foggy':c<58?'Drizzle':c<68?'Rain':c<78?'Snow':c<83?'Showers':c<87?'Snow showers':'Thunderstorm';
+const myApps=()=>store.get('apps',APPS);
+function scene(code,day){const wet=code>=51&&!(code>=71&&code<78)&&code!==85&&code!==86,snow=(code>=71&&code<78)||code===85||code===86;
+  const cl=(x,y,s,o)=>`<path transform="translate(${x} ${y}) scale(${s})" opacity="${o}" fill="#fff" d="M10 60a24 24 0 012-48A34 34 0 0176 8a26 26 0 0134 26 14 14 0 01-4 26z"/>`;
+  const bits=Array.from({length:26},(_,i)=>{const x=(i*67)%400,y=70+(i*41)%170;return snow?`<circle cx="${x}" cy="${y}" r="3" fill="#fff"/>`:`<path d="M${x} ${y}l-6 18" stroke="#d5ecff" stroke-width="2.500" stroke-linecap="round"/>`}).join('');
+  const stars=Array.from({length:22},(_,i)=>`<circle cx="${(i*83)%400}" cy="${12+(i*37)%150}" r="${1+i%2}" fill="#fff" opacity=".8"/>`).join('');
+  return `<svg viewBox="0 0 400 350" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${!day&&code<3?stars:''}${code<3?(day?'<circle cx="312" cy="112" r="66" fill="#ffe27a" opacity=".35"/><circle cx="312" cy="112" r="46" fill="#ffd23c"/>':'<circle cx="312" cy="108" r="42" fill="#f3efd8"/><circle cx="298" cy="98" r="8" fill="#d9d3b4"/><circle cx="322" cy="122" r="11" fill="#d9d3b4"/>'):''}${code>0?cl(232,112,1.25,code>2?.85:.95):''}${code>1?cl(150,62,.8,.45):''}${wet||snow?bits:''}<path d="M0 262Q90 205 190 250T400 226V350H0z" fill="${day?'#2f7f9c':'#26336f'}"/><path d="M0 300Q120 236 240 282T400 268V350H0z" fill="${day?'#1d5f7c':'#19235a'}"/></svg>`}
+async function weather(){
+  const p=place(),box=$('sky');box.innerHTML=scene(1,true)+`<div class="pad"><div class="bar"><button class="city" data-act="place">${esc(p.name)}</button>${gear}</div><p class="wait" style="color:#fff">Loading weather…</p></div>`;
+  try{
+    const d=await get(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m&hourly=temperature_2m,precipitation_probability&daily=temperature_2m_max,temperature_2m_min&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto&forecast_days=3&forecast_hours=12`);
+    if(tab!=='home'||!$('sky')||place().name!==p.name)return;const c=d.current,R=Math.round;
+    box.className='sky'+(c.is_day?c.weather_code>2?' grey':'':' night');
+    box.innerHTML=scene(c.weather_code,c.is_day)+`<div class="pad"><div class="bar"><button class="city" data-act="place">${esc(p.name)}</button>${gear}</div><div class="temp">${R(c.temperature_2m)}°</div><p style="font-size:20px;font-weight:700">${SKY(c.weather_code)}</p><p style="margin-bottom:26px">High ${R(d.daily.temperature_2m_max[0])}°, low ${R(d.daily.temperature_2m_min[0])}°<br>Feels like ${R(c.apparent_temperature)}°, wind ${R(c.wind_speed_10m)} mph</p></div><div class="hours">${d.hourly.time.map((t,i)=>{const h=+t.slice(11,13);return `<div>${i?(h%12||12)+(h<12?' am':' pm'):'Now'}<b>${R(d.hourly.temperature_2m[i])}°</b>${d.hourly.precipitation_probability[i]??0}% wet</div>`}).join('')}</div>`;
+  }catch(e){if($('sky')===box&&box)box.querySelector('.wait').innerHTML=esc(e.message)+' <button data-act="weather" style="text-decoration:underline;min-height:44px">Try again</button>'}
+}
+const mini=async(el,id,n)=>{const o=$(el);try{const a=await S[id].load('');o.innerHTML=rows(a.slice(0,n))}catch(e){o.innerHTML=`<p class="wait">${esc(e.message)}</p>`}};
+function home(){run++;
+  $('main').innerHTML=`<div class="sky" id="sky"></div><div class="pad"><form class="find" data-form="all"><input id="qa" type="search" enterkeyhint="search" placeholder="Search everything" aria-label="Search everything"><button class="go">Search</button></form><div id="hits" aria-live="polite"></div><div id="rest"><div class="bar"><h2>Apps</h2><button data-act="apps" style="min-height:44px;text-decoration:underline;margin-top:14px">Edit</button></div><div class="apps" id="apps"></div><h2>Top stories</h2><div id="h1"><p class="wait">Loading…</p></div><h2>Crypto</h2><div id="h2"><p class="wait">Loading…</p></div><h2>Free games right now</h2><div id="h3"><p class="wait">Loading…</p></div></div></div>`;
+  drawApps();weather();mini('h1','tech',4);mini('h2','crypto',3);mini('h3','free',4);
+}
+const drawApps=()=>$('apps').innerHTML=myApps().map(([n,u,c],i)=>`<button data-act="app" data-id="${i}"><i style="background:${/^#\w{6}$/.test(c)?c:'#444'}">${esc([...n][0])}</i>${esc(n)}</button>`).join('');
+async function all(q){const me=++run;$('rest').hidden=!!q;if(!q){$('hits').innerHTML='';return}
+  const ids=['youtube','songs','wiki','movies','deals','games','world','tech','code'].filter(i=>!S[i].key||key(S[i].key));
+  $('hits').innerHTML=`<p style="margin-top:12px"><button class="go quiet" data-act="clear">Clear search</button></p>`+ids.map(i=>`<div><h2>${S[i].name}</h2><div id="g-${i}"><p class="wait">Loading…</p></div></div>`).join('');
+  ids.forEach(async i=>{let h;try{const a=await S[i].load(q);h=rows(a.slice(0,3))+(a.length>3?`<button data-act="more" data-id="${i}" data-q="${esc(q)}" style="min-height:44px;font-weight:700;text-decoration:underline">See all in ${S[i].name}</button>`:'')}catch(e){h=`<p class="wait">${esc(e.message)}</p>`}if(me===run&&$('g-'+i))$('g-'+i).innerHTML=h})}
+
+/* ---------- things that open inside the page ---------- */
+const para=t=>String(t||'').split(/\n+/).filter(x=>x.trim()).map(x=>{const h=x.match(/^=+\s*(.+?)\s*=+$/);return h?`<h2>${esc(h[1])}</h2>`:`<p style="margin-bottom:12px;overflow-wrap:anywhere">${esc(x)}</p>`}).join('');
+const frame=(src,h,t)=>`<iframe class="frame" ${typeof h==='number'?`height="${h}"`:'style="aspect-ratio:16/9"'} title="${esc(t)}" src="${esc(src)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+const pic=u=>web(u)?`<img class="shot" src="${esc(u)}" alt="">`:'';
+const VIEW={
+ async story(id){const d=await get('https://hn.algolia.com/api/v1/items/'+E(id)),c=(d.children||[]).filter(x=>x.text).slice(0,40);
+   return (d.text?para(plain(d.text.replace(/<p>/g,'\n'))):'')+`<h2>Comments</h2>`+(c.map(x=>`<div class="key"><h3>${esc(x.author)}</h3><div style="margin-top:6px">${para(plain(x.text.replace(/<p>/g,'\n')))}</div></div>`).join('')||'<p>No comments yet.</p>')},
+ async post(id){return frame('https://embed.bsky.app/embed/'+id.split('/').map(E).join('/').replace(/%3A/g,':'),640,'Bluesky post')},
+ async person(id){const d=await get('https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?limit=30&filter=posts_no_replies&actor='+E(id));return rows(d.feed.map(f=>f.post).filter(clean).map(post))},
+ async wiki(id){const d=await get('https://en.wikipedia.org/w/api.php?action=query&prop=extracts|pageimages&explaintext=1&piprop=thumbnail&pithumbsize=700&format=json&origin=*&pageids='+E(id)),p=d.query.pages[id];return pic(p.thumbnail?.source)+para(p.extract)+'<p style="font-size:14px">Text from Wikipedia, CC BY-SA.</p>'},
+ async news(id){const d=await get('https://content.guardianapis.com/'+id.split('/').map(E).join('/')+'?show-fields=bodyText,thumbnail,byline&api-key='+E(key('guardian'))),c=d.response.content,f=c.fields||{};return pic(f.thumbnail)+`<p style="color:var(--soft);margin:12px 0">${esc(f.byline||'The Guardian')} · ${ago(c.webPublicationDate)}</p>`+para((f.bodyText||'').replace(/([.!?]["”’]?) (?=[A-Z“"])/g,(m,a,i)=>i%3?m:a+'\n'))},
+ async film(id){const d=await tmdb(id+'?append_to_response=videos,watch/providers'),v=(d.videos?.results||[]).filter(x=>x.site==='YouTube'),t=v.find(x=>x.type==='Trailer')||v[0],w=d['watch/providers']?.results?.US||{},on=[...new Set((w.flatrate||[]).concat(w.free||[],w.ads||[]).map(x=>x.provider_name))];
+   return (t&&location.protocol!=='file:'?frame('https://www.youtube.com/embed/'+E(t.key)+'?playsinline=1','v','Trailer'):pic(d.backdrop_path&&'https://image.tmdb.org/t/p/w780'+d.backdrop_path))+para(d.overview)+`<h2>Streaming in the US</h2><p>${esc(on.join(', ')||'Not on a subscription service right now.')}</p><p style="font-size:14px;color:var(--soft)">Streaming data from JustWatch.</p>`},
+ async game(id){const d=await get('https://api.rawg.io/api/games/'+E(id)+'?key='+E(key('rawg')));return pic(d.background_image)+`<p style="margin:12px 0"><b>${esc([d.released,d.metacritic&&'Metacritic '+d.metacritic,(d.platforms||[]).map(p=>p.platform.name).join(', ')].filter(Boolean).join(' · '))}</b></p>`+para(d.description_raw)+'<p style="font-size:14px">Data from RAWG.</p>'},
+ async repo(id){const p=id.split('/').map(E).join('/'),d=await get('https://api.github.com/repos/'+p+'/readme'),b=Uint8Array.from(atob(d.content.replace(/\s/g,'')),c=>c.charCodeAt(0));return `<pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px">${esc(new TextDecoder().decode(b))}</pre>`},
+ async coin(id){const d=await get('https://api.coingecko.com/api/v3/coins/'+E(id)+'/market_chart?vs_currency=usd&days=7'),v=d.prices.map(p=>p[1]),lo=Math.min(...v),hi=Math.max(...v),pt=v.map((y,i)=>(i/(v.length-1)*340).toFixed(1)+' '+(150-(y-lo)/((hi-lo)||1)*140).toFixed(1));
+   return `<div class="big" style="margin-bottom:4px">${usd(v.at(-1))}</div><p>Last 7 days: low ${usd(lo)}, high ${usd(hi)}</p><svg viewBox="0 0 340 160" style="width:100%;margin:16px 0" role="img" aria-label="Price over the last 7 days"><path d="M0 160L${pt.join('L')}L340 160z" fill="#2947e6" opacity=".18"/><path d="M${pt.join('L')}" fill="none" stroke="light-dark(#2947e6,#8da0ff)" stroke-width="3" stroke-linejoin="round"/></svg>`},
+ async deal(id){const d=await get('https://www.cheapshark.com/api/1.0/games?id='+E(id)),a=d.info.steamAppID;
+   return pic(d.info.thumb)+(a?frame('https://store.steampowered.com/widget/'+E(a)+'/',190,'Steam store'):'')+`<p>Cheapest ever: <b>${usd(+d.cheapestPriceEver.price)}</b></p><h2>Prices now</h2>`+rows(d.deals.map(x=>({img:null,title:SHOPS[x.storeID]||'PC store',sub:'Tap to go to the store and buy',right:+x.price?usd(+x.price):'Free',url:'https://www.cheapshark.com/redirect?dealID='+x.dealID})))}
+};
+let vn=0;
+async function view(d){const me=++vn;sheet(d.name,`<div id="vb"><p class="wait">Loading…</p></div>`);let h;
+  try{h=await VIEW[d.kind](d.id)}catch(e){h=`<div class="msg"><p>${esc(/undefined|null|not a/.test(e.message)?'This one has nothing to show here.':e.message)}</p></div>`}
+  if(me===vn&&$('vb'))$('vb').innerHTML=h+(web(d.url)?`<p style="margin-top:24px"><a href="${esc(d.url)}" target="_blank" rel="noopener">Open the original page</a></p>`:'')}
+
+const id1=(v,re)=>(v.match(re)||[])[1],user=v=>id1(v.trim(),/^(?:https?:\/\/[^/]+\/)?@?([\w.]{2,40})\/?(?:\?.*)?$/);
+const IN={
+ 'tiktok.com':{ph:'Username or video link',tip:'Type a creator to see their latest videos, or paste a video link. Private accounts will not show.',f(v){const i=id1(v,/\/(?:video|photo|v1)\/(\d+)/);if(i)return frame('https://www.tiktok.com/player/v1/'+i+'?description=1&music_info=1',640,'TikTok');const u=user(v);return u&&frame('https://www.tiktok.com/embed/@'+u,640,'TikTok profile')}},
+ 'instagram.com':{ph:'Username or post link',tip:'Type a public account, or paste a post or reel link.',f(v){const p=v.match(/\/(p|reel|tv)\/([\w-]+)/);if(p)return frame(`https://www.instagram.com/${p[1]}/${p[2]}/embed/`,680,'Instagram post');const u=user(v);return u&&frame('https://www.instagram.com/'+u+'/embed/',560,'Instagram profile')}},
+ 'twitch.tv':{ph:'Channel name',tip:'Watch a live channel with its chat.',web:1,f(v){const u=user(v);return u&&frame(`https://player.twitch.tv/?channel=${u}&parent=${location.hostname}`,'v','Twitch stream')+frame(`https://www.twitch.tv/embed/${u}/chat?parent=${location.hostname}${matchMedia('(prefers-color-scheme:dark)').matches?'&darkpopout':''}`,420,'Twitch chat')}},
+ 'discord.com':{ph:'Server ID',tip:'Shows who is online in a server. The server owner has to turn on Server Widget in Server Settings, which also shows the ID. Discord does not allow chats and messages inside other pages.',f(v){const i=id1(v,/(\d{16,20})/);return i&&frame('https://discord.com/widget?id='+i+'&theme=dark',480,'Discord server')}},
+ 'reddit.com':{ph:'Post link',tip:'In Reddit, share a post and copy its link. It should have /comments/ in it.',f(v){const p=v.match(/\/r\/(\w+)\/comments\/(\w+)/);return p&&frame(`https://embed.reddit.com/r/${p[1]}/comments/${p[2]}/`,560,'Reddit post')}},
+ 'x.com':{ph:'Post link',tip:'Paste the link to any public post.',f(v){const i=id1(v,/\/status\/(\d+)/);return i&&frame('https://platform.twitter.com/embed/Tweet.html?id='+i,560,'X post')}},
+ 'steampowered.com':{ph:'Search Steam games',tip:'Find a game to see its Steam card and prices.',async f(v){const d=await get('https://www.cheapshark.com/api/1.0/games?limit=30&title='+E(v));return rows(d.filter(g=>g.steamAppID).map(g=>({view:['deal',g.gameID],img:g.thumb,title:g.external,sub:'Steam',right:usd(+g.cheapest),right2:'best price',wide:1})))}},
+ 'netflix.com':{async list(){if(!key('tmdb'))return needKey('tmdb');const q='?with_watch_providers=8&watch_region=US&sort_by=popularity.desc',[a,b]=await Promise.all(['movie','tv'].map(t=>tmdb('discover/'+t+q))),m=(l,t)=>rows(l.results.slice(0,12).map(x=>({view:['film',t+'/'+x.id],img:x.backdrop_path&&'https://image.tmdb.org/t/p/w300'+x.backdrop_path,title:x.title||x.name,sub:(x.release_date||x.first_air_date||'').slice(0,4),right:x.vote_average?x.vote_average.toFixed(1):'',wide:1})));
+   return `<p style="margin-top:12px">What is popular on Netflix in the US, with trailers. Netflix only plays full shows in its own app.</p><h2>Shows</h2>${m(b,'tv')}<h2>Movies</h2>${m(a,'movie')}`}}
+};
+const LOCK=['google.com','amazon.com','netflix.com'];
+const host=u=>{try{return new URL(u).hostname}catch{return''}},match=(h,l)=>l.find(k=>h===k||h.endsWith('.'+k));
+const out=(u,n)=>`<p style="margin:20px 0"><a href="${esc(web(u))}" target="_blank" rel="noopener">Open ${esc(n)} itself</a></p>`;
+let cur;
+async function app(d){const [n,u]=myApps()[+d.id],h=host(u);
+  if(match(h,['youtube.com'])){src.watch='youtube';shut();return open('watch')}
+  if(match(h,['spotify.com'])){src.watch='spotify';shut();return open('watch')}
+  const k=match(h,Object.keys(IN)),a=IN[k];
+  if(a?.list){sheet(n,'<div id="ab"><p class="wait">Loading…</p></div>'+out(u,n));let x;try{x=await a.list()}catch(e){x=`<p class="wait">${esc(e.message)}</p>`}if($('ab'))$('ab').innerHTML=x;return}
+  if(a){cur=k;const l=store.get('in.'+k,[]);sheet(n,`<form class="find" data-form="inapp"><input id="iv" autocapitalize="off" autocorrect="off" aria-label="${a.ph}" placeholder="${a.ph}" value="${esc(l[0]||'')}"><button class="go">Show</button></form><p style="color:var(--soft);font-size:15px">${a.tip}</p><div class="saved" id="sv"></div><div id="ab" aria-live="polite"></div>${out(u,n)}`);saved();if(l[0])inapp(l[0]);return}
+  if(match(h,LOCK)){sheet(n,`<div class="msg"><p>${esc(n)} blocks other pages from showing it, because you sign in there. It can only open on its own.</p><a class="go" style="display:inline-grid;align-items:center;text-decoration:none" href="${esc(web(u))}" target="_blank" rel="noopener">Open ${esc(n)}</a></div>`);return}
+  sheet(n,`<p style="margin-top:12px;color:var(--soft);font-size:15px">If this stays blank, the site does not allow itself to be shown here.</p><iframe class="frame" style="height:70vh" title="${esc(n)}" src="${esc(web(u))}" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" allow="fullscreen; gamepad; autoplay"></iframe>${out(u,n)}`)}
+const saved=()=>{const l=store.get('in.'+cur,[]);$('sv').innerHTML=l.map((v,i)=>`<button class="go quiet" data-act="recent" data-id="${i}">${esc(v.replace(/^https?:\/\/(www\.)?/,'').slice(0,26))}</button>`).join('')+(l.length?'<button data-act="forget" style="min-height:44px;text-decoration:underline;padding:0 8px">Clear</button>':'')};
+async function inapp(v){const a=IN[cur],me=cur,o=$('ab');if(!v)return;
+  if(a.web&&!location.hostname){o.innerHTML='<div class="msg">Twitch only plays when this page is on a website. Put the file online first.</div>';return}
+  let h;try{h=await a.f(v)}catch(e){h=`<p class="wait">${esc(e.message)}</p>`}
+  if(me!==cur||!$('ab'))return;$('ab').innerHTML=h||'<div class="msg">That does not look right. '+a.tip+'</div>';
+  if(h){store.set('in.'+cur,[v,...store.get('in.'+cur,[]).filter(x=>x!==v)].slice(0,8));saved()}}
+
+/* ---------- panels ---------- */
+let back;
+function sheet(title,html){if($('sheet').hidden)back=document.activeElement;$('sheet').innerHTML=`<div class="pad"><div class="bar"><h1 style="font-size:28px">${esc(title)}</h1><button class="go quiet" id="done" data-act="close">Done</button></div>${html}</div>`;$('sheet').hidden=false;$('sheet').scrollTop=0;$('done').focus()}
+function shut(){if($('sheet').hidden)return;$('sheet').hidden=true;$('sheet').innerHTML='';back?.isConnected&&back.focus()}
+function keysPanel(){sheet('Keys and settings',`<p style="margin:12px 0 0">Your keys are saved in this browser only. They are not in the file, so you can share the file safely. Do not share your keys.</p>${KEYS.map(([k,n,t,u])=>`<div class="key"><h3>${n}${key(k)?' <span class="up">saved</span>':''}</h3><p>${t} <a href="${u}" target="_blank" rel="noopener">Get a key</a></p><form data-form="key" data-k="${k}"><input class="field" id="k-${k}" type="password" autocomplete="off" aria-label="${n} key" placeholder="${key(k)?'Paste a new key':'Paste your key'}"><button class="go">Save</button>${key(k)?`<button type="button" class="go quiet" data-act="unkey" data-id="${k}">Remove</button>`:''}</form><details><summary>How to get this key</summary><ol>${HOW[k].map(x=>`<li>${x}</li>`).join('')}</ol></details></div>`).join('')}
+<h2>If a key does not work</h2><p>Copy it again with no spaces, then use the check below. A brand new key can take a few minutes to start. If it worked earlier today, it probably hit its daily limit.</p>
+<h2>Check connections</h2><p>Tests every platform from this phone and shows which ones answer.</p><p style="margin:12px 0"><button class="go" data-act="check">Run check</button></p><div id="chk" aria-live="polite"></div>
+<h2>Credits</h2><p style="font-size:14px;color:var(--soft)">Weather by Open-Meteo. News by The Guardian. Netflix list and streaming data from TMDB and JustWatch. Music previews by Deezer. Game data by RAWG and CheapShark. Prices by CoinGecko. Maps by OpenStreetMap. Translation by MyMemory. Rates by Frankfurter. This product uses the TMDB API but is not endorsed or certified by TMDB. Not affiliated with any of these platforms.</p>`)}
+async function check(){
+  const list=[['Weather',()=>get('https://api.open-meteo.com/v1/forecast?latitude=40&longitude=-74&current=temperature_2m')],...Object.values(S).filter(s=>s.load).map(s=>[s.name,()=>s.load(''),s.key]),['NASA photo',()=>get('https://api.nasa.gov/planetary/apod?api_key='+E(key('nasa')||'DEMO_KEY'))],['Currency',()=>get('https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR')],['Translate',()=>get('https://api.mymemory.translated.net/get?q=hello&langpair=en%7Ces')],['Maps search',()=>get('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=Boston')]];
+  cache.clear();$('chk').innerHTML=list.map((l,i)=>`<div class="row" style="min-height:48px"><span class="t">${l[0]}</span><em id="c${i}">…</em></div>`).join('');
+  list.forEach(async([,f,k],i)=>{let t,c='';if(k&&!key(k))t='Needs key';else try{await f();t='Working';c='up'}catch(e){t='Not working';c='down'}const o=$('c'+i);if(o){o.textContent=t;o.className=c}})}
+function placePanel(){sheet('Change city',`<form class="find" data-form="city"><input id="cq" type="search" placeholder="City name" aria-label="City name"><button class="go">Find</button></form><p style="margin:12px 0"><button class="go quiet" data-act="gps">Use my location</button></p><div id="co" aria-live="polite"></div>`)}
+function appsPanel(){sheet('Edit apps',`<form data-form="app"><label for="an">Name</label><input class="field" id="an" maxlength="20" placeholder="Roblox"><label for="au">Website</label><input class="field" id="au" inputmode="url" autocapitalize="off" placeholder="roblox.com"><p style="margin:12px 0"><button class="go">Add app</button></p><p id="ae" class="down" role="alert"></p></form>${myApps().map(([n,u],i)=>`<div class="row"><span class="t"><b>${esc(n)}</b><small>${esc(u)}</small></span><button class="go quiet" data-act="unapp" data-id="${i}" aria-label="Remove ${esc(n)}">Remove</button></div>`).join('')}<p style="margin:16px 0"><button class="go quiet" data-act="resetapps">Put back the starting apps</button></p>`)}
+const setPlace=(name,lat,lon)=>{store.set('place',{name,lat:+lat,lon:+lon});shut();open(tab)};
+
+/* ---------- events ---------- */
+const au=$('audio'),pp=()=>$('pp').setAttribute('d',au.paused?'M8 5l11 7-11 7z':'M8 5v14M16 5v14');
+au.onplay=au.onpause=au.onended=pp;
+const acts={view,app,recent(d){const v=store.get('in.'+cur,[])[+d.id];$('iv').value=v;inapp(v)},forget(){store.set('in.'+cur,[]);saved()},
+ tab:d=>{if(d.id===tab)$('main').scrollTop=0;else open(d.id)},src:d=>{src[tab]=d.id;section()},fill,again:()=>section(),weather,
+ keys:keysPanel,close(){const k=!!$('chk');shut();if(k&&tab!=='home')section()},check,place:placePanel,apps:appsPanel,clear(){$('qa').value='';all('')},
+ more:d=>{src[S[d.id].tab]=d.id;query[d.id]=d.q;open(S[d.id].tab)},
+ song(d){au.src=d.src;$('song').textContent=d.name;$('play').hidden=false;au.play().catch(()=>{$('song').textContent='That preview would not play. Search again to refresh it.'})},
+ toggle:()=>au.paused?au.play().catch(()=>{}):au.pause(),stop(){au.pause();$('play').hidden=true},
+ yt(d){au.pause();sheet(d.name,`<iframe class="frame" style="aspect-ratio:16/9" title="YouTube player" src="https://www.youtube.com/embed/${E(d.id)}?autoplay=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><a href="https://www.youtube.com/watch?v=${E(d.id)}" target="_blank" rel="noopener">Open in YouTube</a>`)},
+ unkey(d){const k=store.get('keys',{});delete k[d.id];store.set('keys',k);cache.clear();keysPanel()},
+ unapp(d){const a=[...myApps()];a.splice(+d.id,1);store.set('apps',a);appsPanel();if(tab==='home')drawApps()},
+ resetapps(){store.set('apps',APPS);appsPanel();if(tab==='home')drawApps()},
+ pick:d=>setPlace(d.name,d.lat,d.lon),
+ gps(){const o=$('co');if(!navigator.geolocation||!isSecureContext){o.innerHTML='<p class="wait">Location only works when this page is on an https website. Search for your city instead.</p>';return}
+  o.innerHTML='<p class="wait">Finding you…</p>';navigator.geolocation.getCurrentPosition(p=>setPlace('My location',p.coords.latitude.toFixed(2),p.coords.longitude.toFixed(2)),()=>{o.innerHTML='<p class="wait">Your phone did not share a location. Search for your city instead.</p>'},{timeout:12000})}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)acts[b.dataset.act]?.(b.dataset)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')acts.close()});
+document.addEventListener('input',e=>{if(e.target.id==='mn')convert()});
+document.addEventListener('change',e=>{if(['ma','mb'].includes(e.target.id))convert();if(e.target.id==='tb')store.set('lang',e.target.value)});
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&e.target.closest('.row')){const i=document.createElement('i');i.className='ph';e.target.replaceWith(i)}},true);
+const forms={inapp(){inapp($('iv').value.trim())},
+ find(){query[src[tab]]=$('q').value.trim();fill()},all(){all($('qa').value.trim())},
+ spotify(){store.set('spotify',$('sp').value.trim());spot()},
+ async translate(){const q=$('tt').value.trim(),o=$('tr'),a=$('ta').value,b=$('tb').value;if(!q)return;if(a===b){o.textContent=q;return}o.textContent='Translating…';
+  try{const d=await get(`https://api.mymemory.translated.net/get?q=${E(q)}&langpair=${E(a+'|'+b)}`);if(+d.responseStatus!==200)throw Error('The translator is over its free limit for today. Try again tomorrow.');o.textContent=plain(d.responseData.translatedText)}catch(e){o.textContent=e.message}},
+ async map(){const q=$('mq').value.trim(),o=$('mo');if(!q)return;o.innerHTML='<p class="wait">Finding…</p>';try{const d=await get('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q='+E(q));if(!$('mo'))return;d[0]?showMap(d[0].lat,d[0].lon,d[0].display_name):o.innerHTML='<p class="wait">No place found. Try adding a city.</p>'}catch(e){o.innerHTML=`<p class="wait">${esc(e.message)}</p>`}},
+ key(f){const k=f.dataset.k,v=$('k-'+k).value.trim();if(!v)return;store.set('keys',{...store.get('keys',{}),[k]:v});cache.clear();keysPanel()},
+ async city(){const q=$('cq').value.trim(),o=$('co');if(!q)return;o.innerHTML='<p class="wait">Finding…</p>';try{const d=await get('https://geocoding-api.open-meteo.com/v1/search?count=8&name='+E(q));o.innerHTML=(d.results||[]).map(c=>`<button class="row" data-act="pick" data-name="${esc(c.name)}" data-lat="${+c.latitude}" data-lon="${+c.longitude}"><span class="t"><b>${esc(c.name)}</b><small>${esc([c.admin1,c.country].filter(Boolean).join(', '))}</small></span></button>`).join('')||'<p class="wait">No city found. Check the spelling.</p>'}catch(e){o.innerHTML=`<p class="wait">${esc(e.message)}</p>`}},
+ app(){const n=$('an').value.trim();let u=$('au').value.trim();if(!/^https?:\/\//i.test(u))u='https://'+u;u=u.replace(/^http:/i,'https:');let ok=false;try{ok=new URL(u).hostname.includes('.')}catch{}
+  if(!n||!ok){$('ae').textContent='Add a name and a website like roblox.com.';return}const c=['#1769aa','#a3224f','#5a3cc4','#a85c00'][n.length%4];store.set('apps',[...myApps(),[n,u,c]]);appsPanel();if(tab==='home')drawApps()}
+};
+document.addEventListener('submit',e=>{e.preventDefault();document.activeElement?.blur();forms[e.target.dataset.form]?.(e.target)});
+
+/* home screen icon */
+try{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');[['#1677c9',0,0],['#cf1f3c',90,0],['#ffcb2e',0,90],['#ff7636',90,90]].forEach(([f,a,b])=>{x.fillStyle=f;x.fillRect(a,b,90,90)});x.fillStyle='#fff';x.beginPath();x.arc(90,90,34,0,7);x.fill();for(const r of['icon','apple-touch-icon']){const l=document.createElement('link');l.rel=r;l.href=c.toDataURL();document.head.append(l)}}catch{}
+open('home');
+}</script></body></html>
